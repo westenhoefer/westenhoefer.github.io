@@ -1,0 +1,11 @@
+---
+import Archive from '../../../components/Archive.astro';
+import { langPaths, topicKeys } from '../../../site';
+
+export const getStaticPaths = () =>
+  langPaths().flatMap(({ params, props }) =>
+    topicKeys.map((topic) => ({ params: { ...params, topic }, props: { ...props, topic } })),
+  );
+---
+
+<Archive lang={Astro.props.lang} topic={Astro.props.topic} />

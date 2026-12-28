@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist/wght-italic.css';
+import '../styles/global.css';
+import Sky from '../components/Sky.astro';
+import { langs, site, url, words, type Lang, type Topic } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  article?: boolean;
+  noindex?: boolean;
+  topic?: Topic; // which sky to show
+  home?: boolean;
+  lang?: Lang;
+  path?: string; // the address without the language, for the DE/EN switch
+  translated?: boolean; // whether this page exists in both languages
+}
+const { title, description, article = false, noindex = false, topic, home = false, lang = 'en', path, translated = true } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const t = words[lang];
+const text = description ?? site.description[lang];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang} class:list={{ home }}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#05060d" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={text} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {path && translated && langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(url(l, path), Astro.site)} />)}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={url(lang, '/rss.xml')} />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:description" content={text} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Sky scene={topic ?? 'home'} />
+    <header class="top">
+      <a class="name" href={url(lang)}>{site.name}</a>
+      <nav aria-label={t.main}>
+        <a href={url(lang, '/blog/')}>Blog</a>
+        <a class="rss" href={url(lang, '/rss.xml')}>RSS</a>
+        <span class="lang" role="group" aria-label={t.language}>
+          {['de', 'en'].map((l) => (
+            <a href={url(l as Lang, path && translated ? path : '/')} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>
+          ))}
+        </span>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>{site.name}, {new Date().getFullYear()}</p>
+      <p><a href={url(lang, '/blog/')}>Blog</a> <a href={url(lang, '/rss.xml')}>RSS</a> <a href={url(lang, '/impressum/')}>Impressum</a> <a href={url(lang, '/privacy/')}>{t.privacy}</a></p>
+    </footer>
+  </body>
+</html>

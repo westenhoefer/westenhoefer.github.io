@@ -1,0 +1,12 @@
+---
+import type { Topic } from '../site';
+
+interface Props {
+  scene: Topic | 'home';
+}
+---
+
+<canvas class="sky" data-scene={Astro.props.scene} aria-hidden="true"></canvas>
+<script>
+  import '../scripts/sky';
+</script>

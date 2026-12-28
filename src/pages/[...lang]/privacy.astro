@@ -1,0 +1,129 @@
+---
+// Describes what the site really does. Update both languages before adding statistics, forms, comments or embeds.
+import Contact from '../../components/Contact.astro';
+import Base from '../../layouts/Base.astro';
+import { langPaths, words } from '../../site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const description = {
+  en: 'What happens to your data when you visit this website.',
+  de: 'Was mit deinen Daten passiert, wenn du diese Website besuchst.',
+}[lang];
+---
+
+<Base title={words[lang].privacy} description={description} lang={lang} path="/privacy/">
+  <div class="page legal">
+    {lang === 'en' ? (
+      <Fragment>
+        <h1>Privacy</h1>
+        <p>
+          This website sets no cookies, doesn’t track you and loads nothing from other companies’ servers. The fonts come
+          from this website too.
+        </p>
+
+        <h2>Who is responsible</h2>
+        <Contact lang={lang} />
+
+        <h2>When you visit</h2>
+        <p>
+          Your browser sends your IP address, the page you want, the time and details about your browser. Without these the
+          page can’t be delivered. The website runs on GitHub Pages, a service of GitHub B.V., Prins Bernhardplein 200, 1097 JB
+          Amsterdam, the Netherlands, and GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.
+        </p>
+        <p>
+          GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">logs and
+          stores your IP address for security purposes</a>. I can’t see these logs and keep none of my own. More in the{' '}
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy
+          Statement</a>.
+        </p>
+        <p>
+          The legal basis is Art. 6 (1) (f) GDPR. My legitimate interest is to deliver this website reliably and securely.
+        </p>
+
+        <h2>Data outside the EU</h2>
+        <p>
+          GitHub also processes data in the United States and other countries outside the EU. It is certified under the EU-U.S.
+          Data Privacy Framework. For countries without an EU decision that their data protection is adequate, GitHub says it
+          generally relies on the EU’s standard contractual clauses.
+        </p>
+
+        <h2>When you write to me</h2>
+        <p>
+          If you send me an email, I use your address and message to answer you, and delete them when they are no longer
+          needed, unless the law requires me to keep them. The legal basis is Art. 6 (1) (f) GDPR: my legitimate interest is
+          to answer you.
+        </p>
+
+        <h2>Your rights</h2>
+        <p>
+          You can ask me for access to your data, and to correct it, delete it, restrict its use or hand it over in a portable
+          format (Art. 15 to 18 and 20 GDPR). You can also complain to a data protection authority, for example the one where
+          you live.
+        </p>
+        <p>
+          <strong>You can object</strong> at any time, for reasons arising from your particular situation, to processing based
+          on Art. 6 (1) (f) GDPR (Art. 21 GDPR).
+        </p>
+        <p>Nothing on this website makes automated decisions about you.</p>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <h1>Datenschutz</h1>
+        <p>
+          Diese Website setzt keine Cookies, verfolgt dich nicht und lädt nichts von den Servern anderer Unternehmen. Auch
+          die Schriften kommen von dieser Website.
+        </p>
+
+        <h2>Verantwortlich</h2>
+        <Contact lang={lang} />
+
+        <h2>Beim Besuch der Website</h2>
+        <p>
+          Dein Browser sendet deine IP-Adresse, die gewünschte Seite, die Uhrzeit und Angaben zum Browser. Ohne diese Daten
+          kann die Seite nicht ausgeliefert werden. Die Website läuft auf GitHub Pages, einem Dienst der GitHub B.V., Prins
+          Bernhardplein 200, 1097 JB Amsterdam, Niederlande, und der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San
+          Francisco, CA 94107, USA.
+        </p>
+        <p>
+          GitHub <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">protokolliert
+          und speichert deine IP-Adresse aus Sicherheitsgründen</a>. Ich kann diese Protokolle nicht einsehen und führe keine
+          eigenen. Mehr dazu in der{' '}
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung
+          von GitHub</a> (auf Englisch).
+        </p>
+        <p>
+          Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO. Mein berechtigtes Interesse ist es, diese Website zuverlässig
+          und sicher auszuliefern.
+        </p>
+
+        <h2>Daten außerhalb der EU</h2>
+        <p>
+          GitHub verarbeitet Daten auch in den USA und in anderen Ländern außerhalb der EU. Das Unternehmen ist nach dem
+          EU-U.S. Data Privacy Framework zertifiziert. Für Länder ohne Angemessenheitsbeschluss der EU stützt es sich nach
+          eigenen Angaben in der Regel auf die Standardvertragsklauseln der EU.
+        </p>
+
+        <h2>Wenn du mir schreibst</h2>
+        <p>
+          Wenn du mir eine E-Mail schickst, verwende ich deine Adresse und deine Nachricht, um dir zu antworten. Ich lösche
+          beides, sobald es nicht mehr gebraucht wird, außer ich bin gesetzlich verpflichtet, es aufzubewahren.
+          Rechtsgrundlage ist Art. 6 Abs. 1 Buchst. f DSGVO: Mein berechtigtes Interesse ist es, dir zu antworten.
+        </p>
+
+        <h2>Deine Rechte</h2>
+        <p>
+          Du kannst von mir Auskunft über deine Daten verlangen und sie berichtigen, löschen, in der Verarbeitung
+          einschränken oder in einem übertragbaren Format herausgeben lassen (Art. 15 bis 18 und 20 DSGVO). Du kannst dich
+          auch bei einer Datenschutzbehörde beschweren, zum Beispiel bei der an deinem Wohnort.
+        </p>
+        <p>
+          <strong>Du kannst</strong> aus Gründen, die sich aus deiner besonderen Situation ergeben, jederzeit
+          <strong>Widerspruch</strong> gegen eine Verarbeitung einlegen, die auf Art. 6 Abs. 1 Buchst. f DSGVO beruht
+          (Art. 21 DSGVO).
+        </p>
+        <p>Auf dieser Website wird nichts automatisiert über dich entschieden.</p>
+      </Fragment>
+    )}
+  </div>
+</Base>

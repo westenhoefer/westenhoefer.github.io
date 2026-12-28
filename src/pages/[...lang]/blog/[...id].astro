@@ -1,0 +1,36 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { formatDate, getPosts } from '../../../posts';
+import { langPaths, topics, url, words } from '../../../site';
+
+export async function getStaticPaths() {
+  const pages = langPaths().map(async ({ params, props }) =>
+    (await getPosts(props.lang)).map((post) => ({ params: { ...params, id: post.id }, props: { ...props, post } })),
+  );
+  return (await Promise.all(pages)).flat();
+}
+
+const { post, lang } = Astro.props;
+const t = words[lang];
+const { title, description, date, updated, topic, draft } = post.data;
+const { Content } = await render(post.entry);
+---
+
+<Base title={title} description={description} article noindex={draft} topic={topic} lang={lang} path={`/blog/${post.id}/`} translated={post.translated}>
+  <article class="page">
+    <header>
+      <h1>{title}</h1>
+      <p class="meta">
+        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>
+        {updated && <span>{t.updated} {formatDate(updated, lang)}</span>}
+        <a href={url(lang, `/topics/${topic}/`)}>{topics[topic][lang].title}</a>
+        {draft && <strong class="draft">{t.draft}</strong>}
+      </p>
+      <p class="authors">
+        <span class="J">{t.colours.J}</span>{t.colours.isJ}<span class="A">{t.colours.A}</span>{t.colours.isA}
+      </p>
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

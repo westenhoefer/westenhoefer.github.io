@@ -1,0 +1,27 @@
+---
+// Name, address and contact from `legal` in src/site.ts. Missing required details are marked.
+import { legal, type Lang } from '../site';
+
+interface Props {
+  lang: Lang;
+}
+const de = Astro.props.lang === 'de';
+const gap = de ? 'Noch offen' : 'To fill in';
+const lines = [
+  { label: de ? 'Vor- und Nachname' : 'first and last name', value: legal.name },
+  { label: de ? 'Straße und Hausnummer' : 'street and number', value: legal.street },
+  { label: de ? 'Postleitzahl und Ort' : 'postcode and city', value: legal.city },
+];
+
+// Without these details the site must not go online. A build with drafts is only a preview and shows the gaps.
+if (import.meta.env.PROD && process.env.SHOW_DRAFTS !== '1' && !(legal.name && legal.street && legal.city && legal.email)) {
+  throw new Error('The Impressum still has gaps. Set IMPRESSUM_STREET and IMPRESSUM_CITY, see README.md.');
+}
+---
+
+<address>
+  {lines.map(({ label, value }) => <>{value || <mark data-missing>{gap}: {label}</mark>}<br /></>)}
+  {de ? 'Deutschland' : 'Germany'}<br />
+  {de ? 'E-Mail' : 'Email'}: {legal.email ? <a href={`mailto:${legal.email}`}>{legal.email}</a> : <mark data-missing>{gap}: {de ? 'E-Mail' : 'email'}</mark>}
+  {legal.phone && <><br />{de ? 'Telefon' : 'Phone'}: {legal.phone}</>}
+</address>

@@ -1,0 +1,8 @@
+---
+import Archive from '../../../components/Archive.astro';
+import { langPaths } from '../../../site';
+
+export const getStaticPaths = langPaths;
+---
+
+<Archive lang={Astro.props.lang} />

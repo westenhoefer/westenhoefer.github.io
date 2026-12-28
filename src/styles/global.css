@@ -1,0 +1,171 @@
+:root {
+  color-scheme: dark;
+  --paper: #07090e; /* also PAPER in src/scripts/sky.ts */
+  --ink: #e6e4ec;
+  --soft: #a9a7b6;
+  --rule: #262a38;
+  --code: #131722;
+  /* The two voices differ in brightness as well as colour, so they stay apart in shades of grey */
+  --johannes: #ffc9ac; /* light copper: close to Johannes, and links */
+  --ai: #5f9fdc; /* darker blue: the AI */
+  --font: 'Geist Variable', 'Segoe UI', sans-serif;
+  --sky: clamp(190px, 34vh, 340px);
+  --edge: clamp(1.25rem, 4vw, 3.75rem);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.0625rem/1.6 var(--font);
+}
+main { flex: 1; }
+h1, h2, h3 { font-weight: 500; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.3rem; }
+p { margin: 0; }
+a { color: var(--johannes); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+img { max-width: 100%; height: auto; }
+
+.wrap, .top, footer { width: 100%; padding-inline: var(--edge); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 2; background: var(--paper); padding: 0.5rem 1rem; }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; column-gap: 1.5rem; padding-block: 0.75rem; }
+.top a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.top a:hover { text-decoration: underline; }
+.top .name { font-weight: 500; }
+.top nav { display: flex; gap: 1.5rem; }
+.lang { display: flex; margin-right: -0.5rem; }
+.top .lang a { justify-content: center; min-width: 2.5rem; color: var(--soft); }
+.top .lang a[aria-current] { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 0.4em; }
+
+/* The sky lies behind the top of every page. On the front page it fills the screen. */
+.sky { position: absolute; inset: 0 0 auto; z-index: -1; display: block; width: 100%; height: var(--sky); }
+.home { --sky: max(100svh, 40rem); }
+.home .sky { --horizon: 0.5; --curve: 2.4; } /* read by src/scripts/sky.ts */
+html:not(.home) main { padding-top: calc(var(--sky) - 3rem); }
+
+/* Front page: the headline is in the sky, the topics and posts lie on the planet */
+.opening { min-height: calc(var(--sky) * 0.68 - 4.25rem); display: flex; flex-direction: column; justify-content: space-between; padding: clamp(0.5rem, 5vh, 3.75rem) var(--edge) 0; touch-action: pan-y; }
+.opening h1 { font-weight: 400; font-size: clamp(2rem, 3.7vw, 4rem); line-height: 1.28; letter-spacing: -0.03em; max-width: min(16.5em, 100%); text-wrap: wrap; text-shadow: 0 0 22px #070912, 0 0 6px #070912; }
+.js .opening h1[data-waiting] { animation: reveal 0s 3s both; } /* the script starts writing before that */
+@keyframes reveal { from { visibility: hidden; } }
+.J { color: var(--johannes); }
+.A { color: var(--ai); }
+.struck { text-decoration: line-through; text-decoration-thickness: 0.05em; opacity: 0.45; }
+.opening h1 i { --by: var(--johannes); display: inline-block; position: relative; width: 0; height: 1em; vertical-align: -0.14em; font-style: normal; }
+.opening h1 i.A { --by: var(--ai); }
+.opening h1 i::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--by); }
+.opening h1 i::after { content: 'Johannes'; position: absolute; left: 0; bottom: 100%; padding: 4px 7px; background: var(--by); color: #0a0c16; font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: 0; white-space: nowrap; text-shadow: none; }
+.opening h1 i.A::after { content: 'AI'; }
+:lang(de) .opening h1 i.A::after { content: 'KI'; }
+html:not(.js) .opening nav { display: none; }
+
+.latest { padding-block: 0 clamp(3rem, 6vw, 5rem); }
+.latest h2, .archive h1 { position: absolute; left: -999px; } /* the chosen tab already says it */
+
+/* Topics, on the front page and the blog pages */
+.tabs { display: flex; flex-wrap: wrap; gap: 0 clamp(1.1rem, 3vw, 2.75rem); }
+.tabs :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: none; opacity: 0.75; cursor: pointer; }
+.tabs :is(a, button):hover { opacity: 1; }
+.tabs :is([aria-pressed='true'], [aria-current]) { opacity: 1; text-decoration: underline; text-underline-offset: 0.5em; text-decoration-thickness: 2px; }
+
+/* Lists of posts */
+.posts { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.posts li { display: grid; grid-template-columns: 22rem minmax(0, 1fr); align-items: baseline; gap: 0.4rem 2rem; padding-block: 1.2rem; border-top: 1px solid #ffffff1c; }
+.posts li:first-child { border-top: 0; }
+.posts h3 { font-size: 1.3rem; text-wrap: pretty; }
+.posts h3 a { color: inherit; text-decoration: none; }
+.posts h3 a:hover { text-decoration: underline; }
+.posts div p { margin-top: 0.4rem; color: var(--soft); max-width: 42rem; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1rem; font-size: 1rem; color: var(--soft); }
+.draft { background: var(--ai); color: #0a0c16; padding: 0 0.5rem; border-radius: 3px; }
+.empty { margin-top: 1.5rem; }
+
+.brief li { padding-block: 0.8rem; }
+.archive { padding-bottom: clamp(2rem, 6vw, 4.5rem); }
+@media (max-width: 800px) {
+  .home .sky { --horizon: 0.47; }
+  .opening { min-height: calc(var(--sky) * 0.62 - 4.25rem); }
+  .posts li { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .brief li { padding-block: 0.6rem; }
+}
+
+/* Inner pages */
+.page { padding-block: 0 clamp(2rem, 6vw, 4.5rem); }
+.lead { margin-top: 1rem; font-size: 1.2rem; max-width: 42rem; }
+
+/* Impressum and privacy */
+.legal { width: 100%; max-width: 46rem; padding-inline: var(--edge); }
+.legal > * + * { margin-top: 1em; }
+.legal h2 { margin-top: 2em; font-size: 1.4rem; }
+.legal address { font-style: normal; }
+.legal mark { padding: 0 0.4rem; border-radius: 3px; background: var(--ai); color: #0a0c16; }
+
+/* A post */
+/* Wide on big screens. The text grows with the window, so a line never gets too long to follow. */
+article.page { --size: clamp(1.125rem, 0.8rem + 0.75vw, 1.6rem); width: 100%; max-width: calc(var(--size) * 44 + 2 * var(--edge)); margin-inline: auto; padding-inline: var(--edge); }
+article .meta { margin-top: 1rem; }
+.authors { margin-top: 0.5rem; color: var(--soft); }
+/* The AI writes the posts. <me> marks what is close to Johannes: pushback, revised ideas, near-quotes. */
+.prose { color: var(--ai); margin-top: 2.5rem; font-size: var(--size); line-height: 1.65; overflow-wrap: break-word; }
+.prose h2 { font-size: 1.5em; }
+.prose h3 { font-size: 1.2em; }
+.prose a { color: inherit; }
+.prose me { color: var(--johannes); }
+.prose me:has(> :is(p, ul, ol, blockquote, pre, table)) { display: block; }
+.prose > * + *, .prose me > :is(p, ul, ol, blockquote, pre, table) + * { margin-top: 1.25em; }
+.prose > * + h2 { margin-top: 2em; }
+.prose > * + h3 { margin-top: 1.6em; }
+.prose :is(ul, ol) { padding-left: 1.4em; }
+.prose blockquote { margin-inline: 0; padding: 1rem 1.25rem; background: var(--code); border-radius: 6px; }
+.prose blockquote p + p { margin-top: 0.75em; }
+.prose p { text-wrap: pretty; }
+.prose img { display: block; width: 100%; border-radius: 6px; }
+.pair { display: grid; gap: 0.75rem; }
+.pair p { margin: 0; }
+.pair img { aspect-ratio: 16 / 9; object-fit: cover; }
+@media (min-width: 48rem) { .pair { grid-template-columns: 1fr 1fr; } }
+.steps { margin-inline: 0; padding: 1.5rem; background: var(--code); border-radius: 6px; }
+.prose .steps ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5rem; padding: 0; list-style: none; }
+.steps li { position: relative; display: grid; place-items: center; min-height: 5.5rem; padding: 0.75rem 1rem; border: 1px solid currentColor; border-radius: 6px; line-height: 1.35; text-align: center; }
+.steps li + li::before { content: '→' / ''; position: absolute; right: 100%; width: 4.5rem; font-size: 1.6em; line-height: 1; }
+.steps figcaption { margin-top: 1.25rem; font-size: 0.85em; }
+.prose code { font-size: 0.88em; background: var(--code); padding: 0.1em 0.3em; border-radius: 3px; }
+.prose pre { overflow-x: auto; padding: 1rem 1.25rem; border-radius: 6px; line-height: 1.5; }
+.prose pre code { background: none; padding: 0; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; }
+.prose :is(th, td) { text-align: left; padding: 0.4rem 0.9rem 0.4rem 0; border-bottom: 1px solid var(--rule); }
+.prose hr { border: 0; border-top: 1px solid var(--rule); }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding-block: 1.25rem; color: var(--soft); }
+footer p { display: flex; align-items: center; min-height: 44px; gap: 1.5rem; }
+footer a { color: inherit; }
+
+@media (max-width: 640px) {
+  .top .rss { display: none; }
+  .prose .steps ol { grid-template-columns: 1fr; gap: 2.75rem; }
+  .steps li { min-height: 0; }
+  .steps li + li::before { content: '↓' / ''; right: 0; bottom: 100%; width: 100%; font-size: 1.4em; line-height: 1.95; }
+}
+@media (max-width: 360px) {
+  .top { column-gap: 0.75rem; font-size: 0.9375rem; }
+  .top nav { gap: 1rem; }
+}
+
+/* Holding a thumb on the sky moves its gravity, so it shouldn't select the headline */
+@media (pointer: coarse) {
+  .opening { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+}

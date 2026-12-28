@@ -1,0 +1,37 @@
+---
+import Contact from '../../components/Contact.astro';
+import Base from '../../layouts/Base.astro';
+import { langPaths, legal } from '../../site';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = {
+  en: {
+    description: 'Legal notice: who runs this website and how to reach them.',
+    law: 'Legal notice under § 5 DDG (German Digital Services Act) and § 18 MStV (German State Media Treaty).',
+    vat: 'VAT or business ID',
+    responsible: 'Responsible for the content under § 18 (2) MStV',
+    missing: 'To fill in: first and last name',
+    above: 'address as above.',
+  },
+  de: {
+    description: 'Wer diese Website betreibt und wie man Kontakt aufnimmt.',
+    law: 'Angaben gemäß § 5 DDG und § 18 MStV.',
+    vat: 'Umsatzsteuer- oder Wirtschafts-Identifikationsnummer',
+    responsible: 'Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV',
+    missing: 'Noch offen: Vor- und Nachname',
+    above: 'Anschrift wie oben.',
+  },
+}[lang];
+---
+
+<Base title="Impressum" description={t.description} lang={lang} path="/impressum/">
+  <div class="page legal">
+    <h1>Impressum</h1>
+    <p>{t.law}</p>
+    <Contact lang={lang} />
+    {legal.vatId && <p>{t.vat}: {legal.vatId}</p>}
+    <h2>{t.responsible}</h2>
+    <p>{legal.name || <mark data-missing>{t.missing}</mark>}, {t.above}</p>
+  </div>
+</Base>

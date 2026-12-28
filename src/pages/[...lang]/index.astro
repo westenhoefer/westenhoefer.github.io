@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../posts';
+import { langPaths, opening, topics, topicKeys, url, words } from '../../site';
+import { finished, spoken } from '../../writing';
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = words[lang];
+const posts = await getPosts(lang);
+// One view for the start and one per topic. The script shows the view of the chosen topic.
+const views = [
+  { key: 'home', heading: t.latest, posts, all: url(lang, '/blog/') },
+  ...topicKeys.map((key) => ({
+    key,
+    heading: topics[key][lang].title,
+    posts: posts.filter((post) => post.data.topic === key),
+    all: url(lang, `/topics/${key}/`),
+  })),
+];
+---
+
+<Base home lang={lang} path="/">
+  <section class="opening">
+    <div>
+      <h1 aria-label={spoken(opening[lang])} data-waiting>
+        {finished(opening[lang]).map(({ by, text, struck }) => <span class:list={[by, { struck }]}>{text}</span>)}
+      </h1>
+    </div>
+    <nav class="tabs" aria-label={t.topics}>
+      <button type="button" data-topic="home" aria-pressed="true">{t.latestTab}</button>
+      {topicKeys.map((key) => <button type="button" data-topic={key} aria-pressed="false">{topics[key][lang].title}</button>)}
+    </nav>
+  </section>
+
+  {
+    posts.length > 0 && views.map(({ key, heading, posts, all }) => (
+      <section class="wrap latest" data-for={key} hidden={key !== 'home'}>
+        <h2>{heading}</h2>
+        {posts.length > 0 ? <PostList brief lang={lang} posts={posts.slice(0, 5)} /> : <p class="empty">{t.none}</p>}
+        {posts.length > 5 && (
+          <p class="more">
+            <a href={all}>{t.all}</a>
+          </p>
+        )}
+      </section>
+    ))
+  }
+</Base>
+
+<script>
+  import '../../scripts/headline';
+</script>

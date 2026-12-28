@@ -1,0 +1,35 @@
+---
+import { formatDate, type Post } from '../posts';
+import { topics, url, words, type Lang } from '../site';
+
+interface Props {
+  posts: Post[];
+  lang: Lang;
+  brief?: boolean; // titles only, for the front page
+}
+const { posts, lang, brief = false } = Astro.props;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="empty">{words[lang].none}</p>
+  ) : (
+    <ul class:list={['posts', { brief }]}>
+      {posts.map(({ id, data }) => (
+        <li>
+          <p class="meta">
+            <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+            <span>{topics[data.topic][lang].title}</span>
+            {data.draft && !brief && <strong class="draft">{words[lang].draft}</strong>}
+          </p>
+          <div>
+            <h3>
+              <a href={url(lang, `/blog/${id}/`)}>{data.title}</a>
+            </h3>
+            {!brief && <p>{data.description}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

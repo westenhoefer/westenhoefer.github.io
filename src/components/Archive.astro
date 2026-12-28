@@ -1,0 +1,31 @@
+---
+// The blog page and the topic pages: the same tabs and list as on the front page, plus a line about each post.
+import Base from '../layouts/Base.astro';
+import PostList from './PostList.astro';
+import { getPosts } from '../posts';
+import { topics, topicKeys, url, words, type Lang, type Topic } from '../site';
+
+interface Props {
+  lang: Lang;
+  topic?: Topic; // without one, every post
+}
+const { lang, topic } = Astro.props;
+const t = words[lang];
+const posts = await getPosts(lang, topic);
+const title = topic ? topics[topic][lang].title : 'Blog';
+const path = topic ? `/topics/${topic}/` : '/blog/';
+const tabs = [
+  { label: t.allTab, path: '/blog/' },
+  ...topicKeys.map((key) => ({ label: topics[key][lang].title, path: `/topics/${key}/` })),
+];
+---
+
+<Base {title} description={topic && topics[topic][lang].text} {topic} {lang} {path} noindex={posts.length === 0}>
+  <div class="wrap archive">
+    <h1>{title}</h1>
+    <nav class="tabs" aria-label={t.topics}>
+      {tabs.map((tab) => <a href={url(lang, tab.path)} aria-current={tab.path === path ? 'page' : undefined}>{tab.label}</a>)}
+    </nav>
+    <PostList {lang} {posts} />
+  </div>
+</Base>
