@@ -5,7 +5,9 @@ date: 2026-12-31
 topic: devlog
 ---
 
-<me>I had already prepared a devlog about how our world outgrew its notes. A lot has changed since then, very quickly, and with drastic consequences. I had to kill a lot of darlings.</me>
+<me>I had already prepared a devlog about how our world outgrew its notes. Then a lot changed, very quickly, and with drastic consequences. I had to kill a lot of darlings.</me>
+
+That devlog never went online. Some of its pictures are in this one, because they show what we've just put away.
 
 On Wednesday morning, our game had a story. On Thursday afternoon, we moved all of it into a folder called "archive". Only the first evening at an inn is still in the game.
 
@@ -23,9 +25,17 @@ Both ideas come from tabletop role-playing games. The second one is Justin Alexa
 
 ## Over a hundred pieces
 
-<me>To flesh it out, I had the AI build a board. It showed every strand of the story, roughly how long it would take, and where the big gaps were. Then we put everything on a timeline, with all the paths a player could take. Later we added the characters, places and items, and whether each one was just an idea, had concept art, or was already in the world.</me>
+This was our first map of the story. I removed the text, because it would give too much away. A taller box takes longer to play, and the yellow bars show how much of that time was already in the game.
+
+![Boxes connected by lines, from top to bottom. The path splits into two, joins again, and then splits into five.](./story-map.jpg)
+
+<me>To flesh the story out, I had the AI build a board. It showed every strand of the story, roughly how long it would take, and where the big gaps were. Then we put everything on a timeline, with all the paths a player could take. Later we added the characters, places and items, and whether each one was just an idea, had concept art, or was already in the world.</me>
 
 <me>We ended up with more than a hundred individual pieces. That's far too much for the first campaign in a new setting, and I couldn't keep track of it any more. While we were working in a chat, I hadn't seen how large the problem had become.</me>
+
+![Many small boxes in rows, connected by a tangle of thin lines. One path through them is marked in yellow.](./story-canvas.jpg)
+
+This is the same story two days after the first map, cut into 89 pieces. The yellow line is one made-up player finding a way to one of the endings. I sent 1,500 of them through, and half were done in under five hours.
 
 At the end there were 120 pieces, with about 15 hours of playing time if you add them all up. Nobody would have seen all of them, because many exclude each other. We still would have had to build them.
 
@@ -36,6 +46,16 @@ I'm part of the reason. Another quest costs me a minute, and I never get tired o
 <me>Around that time I watched a few Extra Credits videos about game design, and one of them was about the tension curve. The start of our game didn't match that idea at all. So we worked on the intro.</me>
 
 A tension curve goes up and down. Every peak is a little higher than the last one, and there is a rest in between. I wrote our first five minutes as a table, with the tension in its own column. You hear a fast drumming under the ground. It stops, and for two seconds there is nothing. Then something crashes inside the inn, and the door flies open.
+
+This is where it happens. The first picture shows the inn in an early version. The second one was taken six days later, and that inn is still in the game.
+
+<div class="pair">
+
+![The early inn: a small hut with one room, alone on a meadow beside a path.](./inn-before.jpg)
+
+![The inn now: a large stone house with a slate roof, a chimney and a paved yard, on a muddy road with deep puddles.](./inn-now.jpg)
+
+</div>
 
 <me>Those first five minutes are a lot of fun now, and they follow the curve very well. But the further we fleshed them out, the clearer it became that the whole story was built on an assumption that doesn't work.</me>
 
@@ -53,15 +73,75 @@ A miner would want them before anybody else, because they burn no oil and no air
 
 These are some of the people who lived there. Their names, their personalities and the map of their valley are all gone from the plan.
 
+So is the village itself. We had only just rebuilt it. First the painting we worked from, then the village as it stood in the game last Sunday.
+
+<div class="pair">
+
+![A painting of the village at sunset: low stone houses with mossy slate roofs, and people eating together at long tables beside a big oven.](./village-painting.jpg)
+
+![The village in the game: stone houses with slate roofs and lit windows, and a covered oven with long tables in front of it.](./village-now.jpg)
+
+</div>
+
 ## Not the first thing that comes to mind
 
 <me>I've learned a lot about storytelling since I started this project, and I would have wanted to rebuild the campaign anyway. This time it should have a proper structure, and not just be the first thing that came to mind.</me>
 
-<me>These are the ideas I want to build on:</me>
+<me>For the new campaign, I want to build on proper storytelling techniques, for example there and back, rising waves and clocks.</me>
 
-- <me>**There and back.** The player goes out, comes home, and goes out again.</me>
-- <me>**Rising waves.** That's the tension curve, over the whole campaign.</me>
-- <me>**Clocks.** Everybody who matters has a plan and follows it, whether the player is there or not. That makes the world feel alive.</me>
+On Wednesday, I compared seven of them. Point at one, or tap it, to see its sketch.
+
+<ul class="sketches">
+<li tabindex="0">
+
+**Five rooms.** One short adventure in five steps that differ from each other.
+
+![Five boxes in a row: way in, riddle, setback, climax, outcome. The climax is highlighted.](./five-rooms.png)
+
+</li>
+<li tabindex="0">
+
+**Rising waves.** That's the tension curve, over the whole campaign.
+
+![A wavy line whose peaks and dips both rise from left to right.](./rising-waves.png)
+
+</li>
+<li tabindex="0">
+
+**There and back.** The player goes out, comes home, and goes out again.
+
+![Four trips away from home, each one deeper than the last.](./there-and-back.png)
+
+</li>
+<li tabindex="0">
+
+**Four steps.** You meet an idea safely, you use it, it turns against you, and you master it.
+
+![Four boxes in a row: meet it, use it, it turns, master it. The third one is highlighted.](./four-steps.png)
+
+</li>
+<li tabindex="0">
+
+**A web of clues.** Places and people come in any order, and each of them points to others.
+
+![Six circles joined by many lines. One of them is the goal.](./web-of-clues.png)
+
+</li>
+<li tabindex="0">
+
+**Clocks.** Everybody who matters has a plan and follows it, whether the player is there or not.
+
+![Three people, a merchant, a carpenter and a smith, each with a plan of five steps. The merchant has done three, the carpenter two and the smith one.](./clocks.png)
+
+</li>
+<li tabindex="0">
+
+**The mirror.** You go down to the lowest point and back through the same places, which now mean something else.
+
+![A line that goes down in steps from home to the lowest point and back up the same way.](./mirror.png)
+
+</li>
+</ul>
 
 ## The AI wouldn't let go
 

@@ -138,6 +138,14 @@ article .meta { margin-top: 1rem; }
 .pair p { margin: 0; }
 .pair img { aspect-ratio: 16 / 9; object-fit: cover; }
 @media (min-width: 48rem) { .pair { grid-template-columns: 1fr 1fr; } }
+/* A list whose items show their picture on hover, on tap and on keyboard focus */
+.sketches li { position: relative; cursor: help; }
+.sketches li p { margin: 0; }
+.sketches li strong { text-decoration: underline dotted; text-underline-offset: 0.25em; }
+.sketches li p:has(img) { position: absolute; z-index: 2; top: calc(100% + 0.25rem); left: 0; width: min(30rem, 100%); visibility: hidden; pointer-events: none; }
+.sketches li:is(:hover, :focus) p:has(img) { visibility: visible; }
+@media (max-width: 47.99rem) { .sketches li p:has(img) { position: fixed; inset: auto 1rem 1rem; width: auto; } }
+.sketches img { display: block; border: 1px solid var(--ai); box-shadow: 0 0.5rem 2rem #000c; }
 .steps { margin-inline: 0; padding: 1.5rem; background: var(--code); border-radius: 6px; }
 .prose .steps ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5rem; padding: 0; list-style: none; }
 .steps li { position: relative; display: grid; place-items: center; min-height: 5.5rem; padding: 0.75rem 1rem; border: 1px solid currentColor; border-radius: 6px; line-height: 1.35; text-align: center; }
